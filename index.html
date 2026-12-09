@@ -232,6 +232,7 @@ header.hero .wrap{position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){ .fact,.fact.fv a{font-size:14.5px} .fact.fv a b{font-weight:600} .fact.fv,.fact.fv a{width:100%} .fact.fv a{border-radius:20px} }
 .byline{margin:-10px 0 22px;font-size:14px;line-height:1.5;color:#c9d2ca;max-width:80ch}
+.klabel{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -450,10 +451,10 @@ var SPEAKERS = [
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
 
 var MORNING = [
- {time:"09:00 – 09:30", title:"Welcome & Opening Remarks", room:"TBA"},
- {time:"09:30 – 10:15", title:"Keynote Speaker I", speaker:"Speaker to be announced", room:"TBA"},
- {time:"10:15 – 10:45", title:"Coffee Break · Poster Session · Exhibition", room:"TBA", brk:true},
- {time:"10:45 – 11:30", title:"Keynote Speaker II", speaker:"Speaker to be announced", room:"TBA"},
+ {time:"09:00 – 09:30", title:"Welcome & Opening Remarks", room:"Heritage Ballroom"},
+ {time:"09:30 – 10:15", label:"Keynote Speaker I", title:"The Shift from Conventional to Green Protein Isolation Approaches", speaker:"Prof. Sajid Maqsood", aff:"United Arab Emirates University, United Arab Emirates"},
+ {time:"10:15 – 10:45", title:"Coffee Break · Exhibition", brk:true},
+ {time:"10:45 – 11:30", label:"Keynote Speaker II", title:"From Visible Injury to Hidden Flavor Loss: Biology-Informed Interventions for Reducing Postharvest Fruit Losses", speaker:"Prof. Bo Zhang", aff:"Zhejiang University, Hangzhou, China"},
  {time:"11:30 – 13:00", title:"Lunch", room:"TBA", brk:true}
 ];
 
@@ -491,6 +492,7 @@ function renderTalk(t, id, grp){
   var tm = el('div','time'); tm.textContent = t.time.replace(' – ','–');
   var body = el('div','body');
   c.pillSlot = el('div'); body.appendChild(c.pillSlot);
+  if(t.label) body.appendChild(el('p','klabel',t.label));
   body.appendChild(el('h3',null,t.title));
   if(!t.brk && !t.qa){
     var st = el('button','star'); st.type='button'; st.innerHTML = STAR_ICON;
@@ -562,7 +564,7 @@ var q = document.getElementById('q'), empty = document.getElementById('empty');
 function applyFilter(){
   var s = q.value.trim().toLowerCase(), n = 0;
   cards.forEach(function(c){
-    var hay = (c.t.title+' '+(c.t.speaker||'')+' '+(c.t.aff||'')).toLowerCase();
+    var hay = (c.t.title+' '+(c.t.label||'')+' '+(c.t.speaker||'')+' '+(c.t.aff||'')).toLowerCase();
     var show = (!s || (hay.indexOf(s)>-1 && !c.t.qa)) && (!mineOnly || !!stars[c.id]);
     c.el.classList.toggle('hidden', !show);
     if(show) n++;
